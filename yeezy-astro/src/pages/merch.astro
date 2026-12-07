@@ -1,15 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.jsx';
-import ProductGrid from '../components/ProductGrid.jsx';
-
-const productos = [
-  { id: 1, nombre: 'TOUR HOODIE', imagen: '', stock: 10 },
-  { id: 2, nombre: 'TOUR TEE', imagen: '', stock: 10 },
-  { id: 3, nombre: 'TOUR CAP', imagen: '', stock: 10 },
-];
+import MerchCatalogo from '../components/MerchCatalogo.jsx';
 ---
 <Layout title="MERCH">
   <Nav client:load activa="merch" lang="es" />
-  <ProductGrid productos={productos} lang="es" />
+  <MerchCatalogo client:load lang="es" />
 </Layout>

@@ -3,16 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.jsx';
 
 const fechas = [
-  { ciudad: 'RUSSIA', recinto: 'GAZPROM ARENA', fecha: '10 OCT 2O26' },
-  { ciudad: 'JAKARTA', recinto: 'GELORA BUNG KARNO', fecha: '24 OCT 2O26' },
-  { ciudad: 'HOUSTON', recinto: 'RELIANT STADIUM', fecha: '31 OCT 2O26' },
-  { ciudad: 'DALLAS', recinto: 'AT&T STADIUM', fecha: '7 NOV 2O26' },
+  { ciudad: 'ABU DHABI', recinto: 'ZAYED SPORTS CITY STADIUM', fecha: '2 JAN 2O27', tickets: 'https://t11.com/ye' },
+  { ciudad: 'MEXICO CITY', recinto: 'ESTADIO BANORTE, CDMX', fecha: '19 MAR 2O27', tickets: 'https://www.eticket.mx/masinformacion.aspx?IdEvento=36403' },
 ];
 ---
 <Layout title="TOUR">
   <Nav client:load activa="tour" lang="en" />
   <section class="hero">
-    <h1>TOUR 2O26</h1>
+    <h1>TOUR 2O27</h1>
   </section>
   <section class="lista">
     {fechas.map(f => (
@@ -20,6 +18,7 @@ const fechas = [
         <span class="ciudad">{f.ciudad}</span>
         <span class="recinto">{f.recinto}</span>
         <span class="fecha-col">{f.fecha}</span>
+        <a class="tickets-btn" href={f.tickets || undefined} target="_blank" rel="noopener noreferrer">TICKETS</a>
       </div>
     ))}
   </section>

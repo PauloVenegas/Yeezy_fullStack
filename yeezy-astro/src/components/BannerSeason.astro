@@ -1,0 +1,93 @@
+---
+import { t, ruta } from '../i18n/ui.js';
+
+const { lang = 'es', href = ruta(lang, '/') } = Astro.props;
+const tx = t(lang);
+---
+<section class="banner-season" aria-labelledby="banner-season-titulo">
+  <a class="banner-season-enlace" href={href}>
+    <div class="banner-season-imagen">
+      <img
+        src="/img/800s.png"
+        alt={tx.bannerAlt}
+        width="1024"
+        height="1024"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="banner-season-texto">
+      <p class="banner-season-etiqueta">{tx.bannerEtiqueta}</p>
+      <h2 class="banner-season-titulo" id="banner-season-titulo">{tx.bannerTitulo}</h2>
+      <p class="banner-season-modelo">{tx.bannerModelo}</p>
+      <span class="banner-season-cta">{tx.bannerCta}</span>
+    </div>
+  </a>
+</section>
+
+<style>
+  .banner-season {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 8px 16px 32px;
+  }
+  .banner-season-enlace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #111;
+    text-decoration: none;
+    text-align: center;
+  }
+  .banner-season-imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #fff;
+  }
+  .banner-season-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity .15s ease, transform .6s ease;
+    animation: banner-season-entra .6s ease;
+  }
+  .banner-season-enlace:hover .banner-season-imagen img,
+  .banner-season-enlace:focus-visible .banner-season-imagen img {
+    transform: scale(1.04);
+  }
+  .banner-season-enlace:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+  .banner-season-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .banner-season-etiqueta { margin: 0; font-size: 10px; letter-spacing: 2px; color: #999; }
+  .banner-season-titulo { margin: 0; font-size: 13px; font-weight: 400; letter-spacing: 3px; }
+  .banner-season-modelo { margin: 0; font-size: 11px; letter-spacing: 1px; color: #999; }
+  .banner-season-cta {
+    margin-top: 8px;
+    padding: 10px 24px;
+    border: 1px solid #111;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .banner-season-enlace:hover .banner-season-cta,
+  .banner-season-enlace:focus-visible .banner-season-cta { background: #111; color: #fff; }
+  @keyframes banner-season-entra { from { opacity: 0; } to { opacity: 1; } }
+  @media (min-width: 768px) {
+    .banner-season { padding: 8px 24px 48px; }
+    .banner-season-imagen { aspect-ratio: 16 / 9; }
+    .banner-season-etiqueta { font-size: 11px; }
+    .banner-season-titulo { font-size: 16px; letter-spacing: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .banner-season-imagen img { animation: none; transition: none; }
+    .banner-season-enlace:hover .banner-season-imagen img { transform: none; }
+  }
+</style>

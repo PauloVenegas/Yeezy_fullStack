@@ -70,7 +70,7 @@ export default function CarritoCheckout({ lang = 'es' }) {
   function changeQuantity(item, quantity) {
     setError('');
     try {
-      updateCartQuantity(item.productoId, item.tipo, quantity);
+      updateCartQuantity(item.productoId, item.tipo, quantity, item.talla || '');
       setCart(getCart());
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : tx.errorCantidad);
@@ -78,7 +78,7 @@ export default function CarritoCheckout({ lang = 'es' }) {
   }
 
   function deleteItem(item) {
-    removeFromCart(item.productoId, item.tipo);
+    removeFromCart(item.productoId, item.tipo, item.talla || '');
     setCart(getCart());
   }
 
@@ -138,17 +138,18 @@ export default function CarritoCheckout({ lang = 'es' }) {
         ) : (
           <>
             {cart.map((item) => (
-              <article className="cart-row" key={`${item.tipo}-${item.productoId}`}>
+              <article className="cart-row" key={`${item.tipo}-${item.productoId}-${item.talla || ''}`}>
                 <div className="cart-item-image">
                   {item.imagen
                     ? <img src={item.imagen} alt="" />
                     : <div className="sin-imagen" />}
                 </div>
                 <div className="cart-item-info">
-                  <p className="nombre">{item.nombre}</p>
-                  <p className="estado">{item.tipo === 'ropa' ? tx.ropa : tx.disco}</p>
-                  <p className="nombre">{money(item.precio)} {tx.cadaUno}</p>
-                </div>
+  <p className="nombre">{item.nombre}</p>
+  <p className="estado">{item.tipo === 'ropa' ? tx.ropa : tx.disco}</p>
+  {item.talla && <p className="estado">{tx.talla}: {item.talla}</p>}
+  <p className="nombre">{money(item.precio)} {tx.cadaUno}</p>
+</div>
                 <label className="cart-quantity">
                 {tx.cantidad}
                   <input

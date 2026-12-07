@@ -38,11 +38,11 @@ function saveCart(cart) {
   window.dispatchEvent(new Event(CART_UPDATED_EVENT));
 }
 
-export function addToCart(product, tipo) {
+export function addToCart(product, tipo, talla = '') {
   const productId = String(product.id);
   const cart = getCart();
   const existing = cart.find(
-    (item) => item.productoId === productId && item.tipo === tipo,
+    (item) => item.productoId === productId && item.tipo === tipo && (item.talla || '') === talla,
   );
 
   if (existing) {
@@ -61,6 +61,7 @@ export function addToCart(product, tipo) {
     cart.push({
       productoId: productId,
       tipo,
+      talla,
       nombre: product.nombre,
       imagen: product.imagen || '',
       precio: Number(product.precio),
@@ -73,10 +74,10 @@ export function addToCart(product, tipo) {
   return cart;
 }
 
-export function updateCartQuantity(productId, tipo, cantidad) {
+export function updateCartQuantity(productId, tipo, cantidad, talla = '') {
   const cart = getCart();
   const item = cart.find(
-    (entry) => entry.productoId === String(productId) && entry.tipo === tipo,
+    (entry) => entry.productoId === String(productId) && entry.tipo === tipo && (entry.talla || '') === talla,
   );
   if (!item) {
     return cart;
@@ -84,7 +85,7 @@ export function updateCartQuantity(productId, tipo, cantidad) {
 
   const nextQuantity = Number(cantidad);
   if (!Number.isInteger(nextQuantity) || nextQuantity < 1) {
-    return removeFromCart(productId, tipo);
+    return removeFromCart(productId, tipo, talla);
   }
   if (nextQuantity > item.stock) {
     throw new Error('La cantidad supera el stock disponible.');
@@ -95,9 +96,9 @@ export function updateCartQuantity(productId, tipo, cantidad) {
   return cart;
 }
 
-export function removeFromCart(productId, tipo) {
+export function removeFromCart(productId, tipo, talla = '') {
   const cart = getCart().filter(
-    (item) => item.productoId !== String(productId) || item.tipo !== tipo,
+    (item) => item.productoId !== String(productId) || item.tipo !== tipo || (item.talla || '') !== talla,
   );
   saveCart(cart);
   return cart;

@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { addToCart } from '../lib/cart.js';
 import { t, ruta } from '../i18n/ui.js';
+import FichaProducto from './FichaProducto.jsx';
 
 export default function ProductGrid({ productos, tipo, renderAccion, lang = 'es' }) {
   const tx = t(lang);
   const [aviso, setAviso] = useState('');
+  const [abierto, setAbierto] = useState(null);
   const avisoTimeout = useRef(null);
 
   useEffect(() => () => window.clearTimeout(avisoTimeout.current), []);
 
-  function agregarAlCarrito(producto) {
+  function agregarAlCarrito(producto, talla = '') {
     try {
-      addToCart(producto, tipo);
-      setAviso({ texto: tx.anadido(producto.nombre), error: false });
+      addToCart(producto, tipo, talla);
+      setAviso({ texto: tx.anadido(talla ? `${producto.nombre} (${talla})` : producto.nombre), error: false });
     } catch (error) {
       setAviso({
         texto: error instanceof Error ? error.message : tx.errorCarrito,
@@ -22,6 +24,11 @@ export default function ProductGrid({ productos, tipo, renderAccion, lang = 'es'
 
     window.clearTimeout(avisoTimeout.current);
     avisoTimeout.current = window.setTimeout(() => setAviso(''), 3500);
+  }
+
+  function elegirTalla(talla) {
+    agregarAlCarrito(abierto, talla);
+    setAbierto(null);
   }
 
   return (
@@ -34,9 +41,9 @@ export default function ProductGrid({ productos, tipo, renderAccion, lang = 'es'
                 className="imagen imagen-agregar"
                 type="button"
                 aria-label={tx.anadirAria(p.nombre)}
-                title={Number(p.stock) < 1 ?tx.agotado : tx.anadir}
+                title={Number(p.stock) < 1 ? tx.agotado : tx.anadir}
                 disabled={Number(p.stock) < 1}
-                onClick={() => agregarAlCarrito(p)}
+                onClick={() => (tipo === 'ropa' ? setAbierto(p) : agregarAlCarrito(p))}
               >
                 {p.imagen ? <img src={p.imagen} alt={p.nombre} /> : <div className="sin-imagen" />}
               </button>
@@ -52,6 +59,14 @@ export default function ProductGrid({ productos, tipo, renderAccion, lang = 'es'
           </div>
         ))}
       </section>
+      {abierto && (
+        <FichaProducto
+          producto={abierto}
+          lang={lang}
+          onElegir={elegirTalla}
+          onCerrar={() => setAbierto(null)}
+        />
+      )}
       {aviso && (
         <p className={`cart-notice${aviso.error ? ' cart-notice-error' : ''}`} role={aviso.error ? 'alert' : 'status'}>
           {aviso.texto} {!aviso.error && <a href={ruta(lang, '/carrito')}>{tx.verCarrito}</a>}

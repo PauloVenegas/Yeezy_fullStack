@@ -2,8 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.jsx';
 import CategoriasShop from '../../components/CategoriasShop.jsx';
+import BannerSeason from '../../components/BannerSeason.astro';
 ---
 <Layout title="YZY">
   <Nav client:load activa="shop" lang="en" />
+  <BannerSeason lang="en" />
   <CategoriasShop client:load lang="en" />
 </Layout>
